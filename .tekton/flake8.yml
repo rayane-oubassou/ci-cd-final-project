@@ -1,0 +1,29 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: flake8
+spec:
+  description: Lint Python code with flake8.
+  workspaces:
+    - name: source
+  params:
+    - name: image
+      description: The Python image to use
+      type: string
+      default: "python:3.9-slim"
+    - name: args
+      description: Arguments to pass to flake8
+      type: array
+      default: ["--count", "--max-complexity=10", "--max-line-length=127", "--statistics"]
+  steps:
+    - name: flake8
+      image: $(params.image)
+      workingDir: $(workspaces.source.path)
+      args: ["$(params.args[*])"]
+      script: |
+        #!/bin/bash
+        set -e
+        python -m pip install --upgrade pip
+        pip install flake8
+        flake8 service --count --select=E9,F63,F7,F82 --show-source --statistics
+        flake8 service "$@"

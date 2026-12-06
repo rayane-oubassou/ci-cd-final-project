@@ -1,6 +1,8 @@
-# CI/CD Tools and Practices Final Project
+# CI/CD Tools and Practices Final Project Template
 
-**Project name:** ci-cd-final-project — a Flask counter service built, tested and deployed with GitHub Actions, Tekton and OpenShift Pipelines.
+## Project name: ci-cd-final-project
+
+A Flask counter microservice with a GitHub Actions CI workflow (flake8 linting, nose unit tests) and an OpenShift Pipelines (Tekton) CD pipeline that cleans the workspace, clones, lints, tests, builds the image with buildah and deploys it to OpenShift.
 
 This repository contains the template to be used for the Final Project for the Coursera course **CI/CD Tools and Practices**.
 
